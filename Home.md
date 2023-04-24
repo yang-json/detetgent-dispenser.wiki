@@ -4,6 +4,8 @@
 
 **GT ECE 4180**
 
+Video: https://youtu.be/BabUO9py8HU
+
 ![](https://github.com/yang-json/detetgent-dispenser/blob/main/dispenser_front.jpg?raw=true)
 
 ## Project Idea
@@ -19,11 +21,21 @@ This can be accomplished by having a detergent reservoir on the side of the wash
 ## Parts List
 MOSFET - https://www.adafruit.com/product/355
 
+dc to dc converter - https://www.amazon.com/Converter-Universal-Isolated-Switching-Version/dp/B07SJRX9R6/ref=sr_1_10?crid=3MH7AN25E213A&keywords=12v+power+to+breadboard&qid=1682371731&sprefix=12v+power+to+breadboar%2Caps%2C129&sr=8-10
+
+power supply - https://www.amazon.com/Converter-100-220V-Transformer-5-5x2-1mm-Accessories/dp/B08C594VNP/ref=sr_1_3?crid=12RG62KMWWHZT&keywords=12v+power+supply&qid=1682371966&sprefix=12v+power+supply%2Caps%2C111&sr=8-3
+
+barrel jack - https://www.sparkfun.com/products/119
+
 Reservoir - https://www.amazon.com/IceCap-Liquid-Dosing-Container-1-5/dp/B07JR8TQ9T
 
 Microcontroller - https://www.amazon.com/Seeeduino-Smallest-Microcontroller-Interfaces-Compatible/dp/B08745JBRP/ref=sr_1_1?keywords=seed+studio+xiao+samd21&qid=1682368619&sr=8-1
 
 Pump - https://www.amazon.com/INTLLAB-Peristaltic-Flowrate-Aquarium-Analytical/dp/B07MTBV5RR
+
+2 Servos - https://www.amazon.com/Smraza-Helicopter-Airplane-Control-Arduino/dp/B07L2SF3R4/ref=sr_1_2?crid=4TK0BNP3H3DO&keywords=sm+raza+10+pcs+sg90+9g&qid=1682371624&sprefix=smraza+10+pcs+sg90+9g%2Caps%2C111&sr=8-2
+
+Dowel - https://www.amazon.com/25PCS-Dowel-Rods-Sticks-Wooden/dp/B08XQQ69WD/ref=sr_1_5?crid=17YZINQ6IVQAL&keywords=wooden+dowel&qid=1682371650&sprefix=wooden+dowel%2Caps%2C106&sr=8-5
 
 Tubing - https://www.amazon.com/Learn-Brew-LLC-Grade-Tubing/dp/B000E62TCC/ref=sr_1_2?keywords=fermtech+food+grade+vinyl+tubing+-+10+feet+5%2F16id&qid=1682368527&sr=8-2
 
@@ -33,18 +45,36 @@ Solenoid - https://www.amazon.com/Beduan-Normally-Closed-Electric-Solenoid/dp/B0
 
 Fittings - https://www.amazon.com/PHITUODA-Coupler-Fittings-Compression-Quick-Connect/dp/B09B34HFLQ/ref=sr_1_2?crid=3BS2Y7WNTF1PN&keywords=phituoda+5pcs+5%2F16%22+hose+barb&qid=1682367867&sprefix=phituoda+5pcs+5%2F16+hose+barb%2Caps%2C109&sr=8-2
 
-LED - https://www.sparkfun.com/products/9590
-
 H Bridge motor driver - https://www.sparkfun.com/products/14451
+
+jumper wires - https://www.sparkfun.com/products/12795
+
+hot glue - https://www.amazon.com/Ad-Tech-High-Temp-Sticks-5-W229-34/dp/B00DOAVCN2/ref=sr_1_6?crid=3P7AOJTGC3DND&keywords=hot+glue&qid=1682371667&sprefix=hot+glu%2Caps%2C126&sr=8-6
+
+breadboard - https://www.amazon.com/Pcs-MCIGICM-Points-Solderless-Breadboard/dp/B07PCJP9DY/ref=sr_1_4?crid=26N1FUU33U0ST&keywords=breadboard&qid=1682371692&sprefix=breadboar%2Caps%2C126&sr=8-4
 
 ## Schematic
 
 Although it was done on a small Arduino, this could be easily accomplished in an mbed with very similar code and connections just by ensuring the DigitalOut and PWM pins correspond to each other.
 
+![](https://github.com/yang-json/detetgent-dispenser/blob/main/Final%20project%20schematic.jpg?raw=true)
+
+![](https://github.com/yang-json/detetgent-dispenser/blob/main/dispenser_board.jpg?raw=true)
+
 ## Physical Setup
 
+![](https://github.com/yang-json/detetgent-dispenser/blob/main/dispenser_back.jpg?raw=true)
+
+![](https://github.com/yang-json/detetgent-dispenser/blob/main/dispenser_front.jpg)
+
+![](https://github.com/yang-json/detetgent-dispenser/blob/main/dispenser_pump.jpg)
+
+![](https://github.com/yang-json/detetgent-dispenser/blob/main/dispenser_top.jpg)
 
 ## Source Code
+
+The code defines a generalized function that takes the active time as input. This will extend the servo arm, open the solenoid, then run the motor forward for a specified time depending on the button input. It then retracts the arm while running the motor backwards (this sucks up the detergent so it does not clump in the tubing) and closes the valve. The buttons are tracked with simple software polling.
+
 ```
 #include <Servo.h>
 
